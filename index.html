@@ -86,7 +86,6 @@
       font-size: 16px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     img,
@@ -145,6 +144,10 @@
     }
 
 
+    #smooth-wrapper {
+      overflow-x: hidden;
+      width: 100%;
+    }
 
     .container {
       max-width: var(--container-max);
@@ -196,6 +199,8 @@
       font-size: 0.85rem;
       letter-spacing: 0.05em;
       color: var(--text);
+      position: relative;
+      z-index: 510;
     }
 
     .nav__mark .blink {
@@ -236,7 +241,79 @@
       border-color: var(--accent);
     }
 
-    @media (max-width: 720px) {
+    /* --- Hamburger Button (hidden on desktop) --- */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 36px;
+      height: 36px;
+      gap: 5px;
+      position: relative;
+      z-index: 510;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .nav__hamburger-line {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.25s ease;
+      transform-origin: center;
+    }
+
+    .nav__hamburger.is-open .nav__hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav__hamburger.is-open .nav__hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav__hamburger.is-open .nav__hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (max-width: 600px) {
+      .nav__hamburger {
+        display: flex;
+      }
+
+      .nav__links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 505;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.4rem;
+        background: var(--bg);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s var(--ease-out-expo);
+      }
+
+      .nav__links.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav__link {
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 720px) {
       .nav__links {
         gap: 0.9rem;
       }
@@ -384,7 +461,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: clamp(320px, 44vh, 520px);
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1;
+      margin: 0 auto;
     }
 
     #orbCanvas {
@@ -454,25 +534,6 @@
     html.no-motion .hero__scroll-line::after {
       animation: none;
       top: 0;
-    }
-
-    @media (max-width: 720px) {
-      .hero {
-        padding-top: 5rem;
-      }
-
-      .hero__inner {
-        grid-template-columns: 1fr;
-      }
-
-      .hero__title {
-        max-width: 100%;
-      }
-
-      .hero__visual {
-        height: 280px;
-        margin-top: var(--space-sm);
-      }
     }
 
     /* ==========================================================================
@@ -1090,26 +1151,342 @@
     }
 
     /* ==========================================================================
-   13. RESPONSIVE — GLOBAL
+   13. RESPONSIVE — GLOBAL (comprehensive breakpoints)
    ========================================================================== */
+
+    /* ---------- Small laptops / large tablets (≤1024px) ---------- */
+    @media (max-width: 1024px) {
+      :root {
+        --space-xl: 7rem;
+        --space-2xl: 10rem;
+      }
+
+      .hero__visual {
+        max-width: 420px;
+      }
+
+      .now__inner {
+        max-width: 100%;
+      }
+    }
+
+    /* ---------- Tablets (≤900px) ---------- */
+    @media (max-width: 900px) {
+      .hero__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero__title {
+        max-width: 100%;
+      }
+
+      .hero__tagline {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero__meta {
+        justify-content: center;
+      }
+
+      .btn-resume-wrap {
+        display: flex;
+        justify-content: center;
+      }
+
+      .hero__visual {
+        max-width: 340px;
+        margin-top: var(--space-sm);
+      }
+
+      .hero__scroll-indicator {
+        left: 50%;
+        transform: translateX(-50%) translateY(30px);
+      }
+
+      .project-card {
+        flex: 0 0 min(560px, 85vw);
+        min-height: 400px;
+      }
+
+      .terminal__body {
+        padding: var(--space-sm);
+      }
+
+      .terminal__line {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+
+    /* ---------- Phones / small screens (≤720px) ---------- */
     @media (max-width: 720px) {
       :root {
         --space-xl: 5.6rem;
         --space-2xl: 7rem;
+        --space-lg: 4rem;
       }
 
       .section {
         padding: var(--space-lg) 0;
+        min-height: auto;
+      }
+
+      .hero {
+        min-height: 100svh;
+        padding-top: 5rem;
+      }
+
+      .hero__visual {
+        max-width: 300px;
       }
 
       .project-card {
+        flex: 0 0 min(480px, 88vw);
         padding: var(--space-sm);
         min-height: auto;
       }
 
+      .project-card__desc {
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .project-arrow {
+        width: 44px;
+        height: 44px;
+      }
+
+      .project-arrow svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .terminal__body {
+        padding: var(--space-xs);
+        min-height: 200px;
+      }
+
+      .terminal__line {
+        font-size: 0.78rem;
+        line-height: 1.7;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
 
       .contact__details {
         font-size: 0.9em;
+      }
+
+      .btn-contact {
+        padding: 1rem 2.2rem;
+        font-size: 0.78rem;
+      }
+
+      .build-phase {
+        min-height: 50vh;
+      }
+
+      .timeline {
+        min-height: 300px;
+      }
+
+      .timeline__node-label .reveal-line__inner {
+        font-size: 0.82rem;
+        max-width: 100%;
+      }
+
+      .timeline__node-label .label-sub {
+        font-size: 0.7rem;
+      }
+
+      .footer__text {
+        font-size: 0.66rem;
+      }
+    }
+
+    /* ---------- Small phones (≤480px) ---------- */
+    @media (max-width: 480px) {
+      :root {
+        --space-lg: 3.2rem;
+        --space-xl: 4rem;
+        --space-md: 2.4rem;
+      }
+
+      .hero {
+        padding-top: 4.5rem;
+      }
+
+      .hero__visual {
+        max-width: 260px;
+      }
+
+      .hero__visual-label {
+        font-size: 0.54rem;
+      }
+
+      .hero__role {
+        font-size: 0.72rem;
+      }
+
+      .hero__scroll-indicator {
+        font-size: 0.58rem;
+        bottom: var(--space-sm);
+      }
+
+      .project-card {
+        flex: 0 0 92vw;
+        padding: 1.4rem;
+      }
+
+      .project-card__top {
+        margin-bottom: var(--space-sm);
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .project-card__badge {
+        font-size: 0.58rem;
+        padding: 0.25rem 0.55rem;
+      }
+
+      .project-card__desc {
+        font-size: 0.84rem;
+      }
+
+      .tag {
+        font-size: 0.62rem;
+        padding: 0.3rem 0.6rem;
+      }
+
+      .project-controls {
+        gap: var(--space-sm);
+      }
+
+      .terminal__bar {
+        padding: 0.6rem 0.9rem;
+      }
+
+      .terminal__body {
+        padding: 1rem;
+        min-height: 180px;
+      }
+
+      .terminal__line {
+        font-size: 0.72rem;
+        line-height: 1.6;
+      }
+
+      .arsenal-category {
+        padding: 1.2rem;
+      }
+
+      .chip {
+        font-size: 0.68rem;
+        padding: 0.3rem 0.6rem;
+      }
+
+      .contact__statement {
+        max-width: 100%;
+      }
+
+      .btn-contact {
+        padding: 0.9rem 1.8rem;
+        font-size: 0.72rem;
+      }
+
+      .btn-resume {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.68rem;
+      }
+
+      .origin__text p {
+        max-width: 100%;
+      }
+
+      .now__role {
+        font-size: 0.78rem;
+      }
+
+      .footer {
+        padding: var(--space-sm) 0;
+      }
+
+      .footer__text {
+        font-size: 0.6rem;
+      }
+    }
+
+    /* ---------- Tiny phones (≤360px) ---------- */
+    @media (max-width: 360px) {
+      :root {
+        --edge: 1.2rem;
+      }
+
+      .hero__visual {
+        max-width: 220px;
+      }
+
+      .project-card {
+        flex: 0 0 95vw;
+        padding: 1rem;
+      }
+
+      .project-card__index {
+        font-size: 2rem;
+      }
+
+      .project-card__link {
+        font-size: 0.72rem;
+      }
+
+      .terminal__line {
+        font-size: 0.66rem;
+      }
+
+      .contact__row a,
+      .contact__row span.static-value {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* ---------- Landscape phones ---------- */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero {
+        min-height: auto;
+        padding-top: 5rem;
+        padding-bottom: 3rem;
+      }
+
+      .hero__inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero__visual {
+        max-width: 240px;
+      }
+
+      .section {
+        min-height: auto;
+      }
+
+      .build-phase {
+        min-height: auto;
+        padding: 3rem 0;
+      }
+    }
+
+    /* ---------- Safe area padding for notched devices ---------- */
+    @supports (padding: env(safe-area-inset-bottom)) {
+      .nav {
+        padding-left: max(var(--edge), env(safe-area-inset-left));
+        padding-right: max(var(--edge), env(safe-area-inset-right));
+      }
+
+      .footer {
+        padding-bottom: max(var(--space-md), env(safe-area-inset-bottom));
       }
     }
 
@@ -1159,7 +1536,12 @@
   <!-- Nav -->
   <nav class="nav" id="siteNav">
     <a href="#hero" class="nav__mark" data-cursor-hover="">AI-DEV<span class="blink">_</span></a>
-    <ul class="nav__links">
+    <button class="nav__hamburger" id="navHamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span class="nav__hamburger-line"></span>
+      <span class="nav__hamburger-line"></span>
+      <span class="nav__hamburger-line"></span>
+    </button>
+    <ul class="nav__links" id="navLinks">
       <li><a href="#origin" class="nav__link" data-nav-link>01 ORIGIN</a></li>
       <li><a href="#work" class="nav__link" data-nav-link>02 WORK</a></li>
       <li><a href="#now" class="nav__link" data-nav-link>03 NOW</a></li>
@@ -1485,7 +1867,34 @@
       document.documentElement.classList.toggle('touch-device', isTouchDevice);
       document.documentElement.classList.toggle('no-touch', !isTouchDevice);
 
+      /* ============================================================
+         0b. MOBILE HAMBURGER MENU
+         ============================================================ */
+      (function initHamburger() {
+        const btn = document.getElementById('navHamburger');
+        const links = document.getElementById('navLinks');
+        if (!btn || !links) return;
+
+        btn.addEventListener('click', function () {
+          const isOpen = btn.classList.toggle('is-open');
+          links.classList.toggle('is-open', isOpen);
+          btn.setAttribute('aria-expanded', String(isOpen));
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+
+        // Close menu when a nav link is clicked
+        links.querySelectorAll('.nav__link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            btn.classList.remove('is-open');
+            links.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          });
+        });
+      })();
+
       gsap.registerPlugin(ScrollTrigger, Draggable);
+      ScrollTrigger.config({ ignoreMobileResize: true }); // Prevent layout jumping on mobile when address bar shows/hides
 
       /* ============================================================
          1. UTILITIES
@@ -1831,8 +2240,20 @@
         // Particles in concentric rings
         const RING_COUNT = 4;
         const PARTICLES_PER_RING = [24, 36, 48, 60];
-        const RING_RADII = [45, 78, 115, 155];
+        // Base radii (designed for ~520px canvas), will be scaled dynamically
+        const BASE_RADII = [45, 78, 115, 155];
+        const BASE_SIZE = 520; // reference canvas size these radii were designed for
         const particles = [];
+
+        function getScale() {
+          const minDim = Math.min(W, H);
+          return (minDim / BASE_SIZE) * 0.85; // 85% of smaller dimension to leave breathing room
+        }
+
+        function scaledRadii() {
+          const s = getScale();
+          return BASE_RADII.map(r => r * s);
+        }
 
         for (let r = 0; r < RING_COUNT; r++) {
           for (let i = 0; i < PARTICLES_PER_RING[r]; i++) {
@@ -1841,8 +2262,9 @@
               ring: r,
               baseAngle: angle,
               angle: angle,
-              radius: RING_RADII[r],
-              baseRadius: RING_RADII[r],
+              radius: BASE_RADII[r],
+              baseRadius: BASE_RADII[r],
+              ringIndex: r, // store which ring for scaling
               size: 1.2 + Math.random() * 1.2,
               speed: 0.0006 + Math.random() * 0.0004,
               directionMod: r % 2 === 0 ? 1 : -1,
@@ -1881,14 +2303,22 @@
           time++;
           ctx.clearRect(0, 0, W, H);
 
+          // Dynamically scale radii to fit current canvas size
+          const currentRadii = scaledRadii();
+          const scale = getScale();
+          for (let i = 0; i < particles.length; i++) {
+            particles[i].baseRadius = currentRadii[particles[i].ringIndex];
+          }
+
           smoothMX += (mouseX - smoothMX) * 0.08;
           smoothMY += (mouseY - smoothMY) * 0.08;
 
-          const mxOff = (smoothMX - 0.5) * 40;
-          const myOff = (smoothMY - 0.5) * 40;
+          const mxOff = (smoothMX - 0.5) * 40 * scale;
+          const myOff = (smoothMY - 0.5) * 40 * scale;
 
-          // Central glow
-          const coreGlow = ctx.createRadialGradient(cx + mxOff * 0.3, cy + myOff * 0.3, 0, cx, cy, 180);
+          // Central glow — scaled
+          const glowRadius = 180 * scale;
+          const coreGlow = ctx.createRadialGradient(cx + mxOff * 0.3, cy + myOff * 0.3, 0, cx, cy, glowRadius);
           coreGlow.addColorStop(0, 'rgba(123,135,255,0.08)');
           coreGlow.addColorStop(0.5, 'rgba(123,135,255,0.02)');
           coreGlow.addColorStop(1, 'rgba(123,135,255,0)');
@@ -1907,8 +2337,8 @@
             const distToMouse = Math.hypot(px - (smoothMX * W), py - (smoothMY * H));
             const mouseInfluence = isHovering ? Math.max(0, 1 - distToMouse / 140) : 0;
 
-            // Radius pulse
-            p.radius = p.baseRadius + Math.sin(time * 0.008 + p.pulseOffset) * 4 + mouseInfluence * 12;
+            // Radius pulse — scaled
+            p.radius = p.baseRadius + Math.sin(time * 0.008 + p.pulseOffset) * (4 * scale) + mouseInfluence * (12 * scale);
 
             // Brightness pulse
             p.brightness = p.baseBrightness + Math.sin(time * 0.015 + p.pulseOffset) * 0.08 + mouseInfluence * 0.6;
@@ -1953,9 +2383,10 @@
             }
           }
 
-          // Inner core ring
+          // Inner core ring — scaled
+          const coreSize = (18 + Math.sin(time * 0.012) * 3) * scale;
           ctx.beginPath();
-          ctx.arc(cx + mxOff * 0.15, cy + myOff * 0.15, 18 + Math.sin(time * 0.012) * 3, 0, Math.PI * 2);
+          ctx.arc(cx + mxOff * 0.15, cy + myOff * 0.15, coreSize, 0, Math.PI * 2);
           ctx.strokeStyle = 'rgba(123,135,255,0.15)';
           ctx.lineWidth = 1;
           ctx.stroke();
